@@ -1,5 +1,10 @@
 # Changelog / 版本更新说明
 
+## 2026-12-22 — License change / 许可证变更
+
+- PokeVault 的原创代码和文档从 MIT 改用 [MITNC-1.0](LICENSE)。第三方许可和应用版本保持不变。
+- PokeVault’s original code and documentation moved from MIT to [MITNC-1.0](LICENSE). Third-party licenses and the app version are unchanged.
+
 ## 2026-09-29 — Custom domain launch / 独立域名上线（v1.03 部署更新）
 
 ### 中文

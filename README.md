@@ -77,7 +77,9 @@ The app stores inventory and ROI history in your deployed D1 database. No user d
 
 ### License
 
-[MIT](LICENSE)
+PokeVault’s original code and documentation are available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and the other parties it defines. Earlier copies distributed under MIT retain their original terms.
+
+Third-party code and assets retain their own licenses. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## 简体中文
 
@@ -142,6 +144,8 @@ npm run dev
 
 本项目与 Pokémon、Nintendo、Creatures、Game Freak、TCGplayer 或 Pokémon Center 不存在隶属、授权或背书关系。
 
-### 开源许可证
+### 许可证
 
-[MIT](LICENSE)
+PokeVault 的原创代码和文档采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)。第 2 条列明了不获授权的主体，包括 Anthropic。此前按 MIT 许可分发的副本仍适用原条款。
+
+第三方代码和素材沿用各自的许可，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
