@@ -62,6 +62,38 @@ export function VaultTools({
 }) {
   const [msg, set] = useState("");
   const [hint, backup, load, error, ok] = labels[locale];
+  const chinese = locale.startsWith("zh");
+  const [busy, setBusy] = useState(false);
+  async function migrate() {
+    setBusy(true);
+    try {
+      const current = await readSave();
+      if (current.items.length || current.history.length) {
+        set(error);
+        return;
+      }
+      const r = await fetch("/api/legacy-export", {
+        cache: "no-store",
+        credentials: "same-origin",
+      });
+      if (r.status === 401) {
+        window.location.assign("/signin-with-chatgpt?return_to=%2F");
+        return;
+      }
+      if (!r.ok) throw Error();
+      const data = (await r.json()) as Save;
+      if (!data.items?.length) {
+        set(chinese ? "当前账号没有旧库存。" : "No inventory for this account.");
+        return;
+      }
+      onRestore(await restore(JSON.stringify(data)));
+      set(ok + " · " + data.items.length);
+    } catch {
+      set(error);
+    } finally {
+      setBusy(false);
+    }
+  }
   async function download() {
     try {
       const data = await readSave();
@@ -104,6 +136,14 @@ export function VaultTools({
           }}
         />
       </label>
+      <button
+        type="button"
+        disabled={busy}
+        className="rounded-lg border bg-white px-3 py-2 font-semibold"
+        onClick={migrate}
+      >
+        {chinese ? "导入旧账号存档" : "Import legacy account"}
+      </button>
       <span role="status">{msg}</span>
     </div>
   );

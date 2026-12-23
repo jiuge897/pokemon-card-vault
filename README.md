@@ -1,6 +1,8 @@
 # PokeVault · Local saves / 本地存档
 
-This development branch is for the login-free web client. Existing hosted accounts stay on the legacy release until migration. No account database binding is required here.
+[Live site](https://vault.ianghost.com) · Sites version 27 · 2026-12-23
+
+Normal use requires no login. The original D1 binding is used only to import an authenticated player's legacy inventory.
 
 ## Player data
 
@@ -12,9 +14,9 @@ The client reads its save first. Opening the page refreshes missing or stale quo
 
 ## Migration
 
-1. Before switching domains, serve [migration/export.html](migration/export.html) on the **old authenticated origin** only. Each player signs in to their own old account and downloads their data. The existing endpoints expose an aggregate ROI chart and latest prices, not a full historical price series.
-2. Open this release in a clean profile, restore the JSON into an empty vault and compare items, sold entries, costs and ROI before cutover. Backups do not carry leaderboard profiles. No shared leaderboard runs here.
-3. Keep the old account service available separately during the transition. This code does not delete existing cloud data. Never disable authentication on the old inventory endpoints.
+1. In an empty local vault, select **Import legacy account**. If prompted, sign in to the original account and select the button again.
+2. Check quantities, costs, sales and available historical prices, then use **Back up** to download the local JSON. Import never replaces a nonempty vault or deletes cloud records.
+3. The read-only legacy endpoint relies on the trusted ChatGPT Sites authentication gateway. Remove the endpoint and its UI before moving to a standalone server without that gateway. The standalone migration HTML is only for earlier releases with the old inventory routes.
 
 ## Development
 
@@ -32,7 +34,7 @@ node tests/graded-prices.test.mjs
 
 免登录使用。浏览器前端根据本机存档计算库存市值、折现、成本与收益。每次成功刷新后自动写入本机存档，按 UTC 日期保留当日最后一次报价。接口仅缓存公开卡片资料和卡组目录，不保存私人库存、成交记录或价格。评级卡需在服务端配置密钥。
 
-同一浏览器配置和网站地址共用一份存档。清除网站数据、无痕模式或浏览器回收空间可能导致丢失。请定期导出 JSON 并妥善保管，换设备时在空仓库恢复。旧版需先在原登录站点提供导出页，由玩家自行导出。旧版只提供当前价格和汇总收益曲线，无法补出过去每天的单卡报价。
+同一浏览器配置和网站地址共用一份存档。清除网站数据、无痕模式或浏览器回收空间可能导致丢失。请定期导出 JSON 并妥善保管，换设备时在空仓库恢复。在空仓库点击「导入旧账号存档」，如需登录，请使用原账号验证后再次点击。导入会保留已有的历史报价和收益曲线，不会删除旧库记录。迁移至独立服务器前应移除依赖原平台身份验证的旧档接口及入口。
 
 PokeVault is independent of Pokémon, Nintendo, Creatures, Game Freak, TCGplayer and Pokémon Center.
 
