@@ -140,7 +140,16 @@ export function VaultTools({
         type="button"
         disabled={busy}
         className="rounded-lg border bg-white px-3 py-2 font-semibold"
-        onClick={migrate}
+        onClick={() => {
+          if (window.location.hostname !== "vault.ianghost.com") {
+            void migrate();
+            return;
+          }
+          set(chinese
+            ? "请在旧站登录并导入旧账号存档，点击「备份存档」下载 JSON，再回到此处选择「恢复存档」。仅可恢复到空仓库，请勿清除现有数据。"
+            : "Sign in on the original site, import the legacy account and back up the JSON file. Return here to restore into an empty vault. Keep existing data intact.");
+          window.open("https://pokemon-card-vault-daily.ianghost897.chatgpt.site/", "_blank", "noopener,noreferrer");
+        }}
       >
         {chinese ? "导入旧账号存档" : "Import legacy account"}
       </button>
