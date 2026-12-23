@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PokeVault · Export</title>
+<style>body{max-width:38rem;margin:10vh auto;padding:1rem;font:1rem/1.6 system-ui;color:#182033}button{background:#182033;color:white;border:0;padding:1rem;border-radius:.75rem}</style>
+<h1>PokeVault · 旧存档导出</h1>
+<p>请在已登录的旧站下载你的库存、交易记录和收益曲线。文件包含私人数据，请妥善保管。</p>
+<p>Download your inventory, sales and ROI chart from the signed-in original site. Keep this file private.</p>
+<button>下载存档 · Download backup</button><p role="status"></p>
+<script>
+const btn=document.querySelector('button'),statusLine=document.querySelector('p[role]')
+async function get(path){
+ const response=await fetch(path,{cache:'no-store',credentials:'same-origin',redirect:'error'})
+ if(!response.ok)throw Error()
+ return response.json()
+}
+btn.onclick=async()=>{
+ btn.disabled=true
+ try{
+ const [{items},{history}]=await Promise.all([get('/api/inventory'),get('/api/roi-history')])
+ if(!Array.isArray(items)||!Array.isArray(history))throw Error()
+ const nextId=items.reduce((n,i)=>Math.max(n,i.id+1),1)
+ const a=document.createElement('a')
+ a.download='PokeVault-legacy.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'pokevault-v1',items,history,nextId})],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ statusLine.textContent=items.length+' 条记录 / items · '+history.length+' ROI points'
+ }catch{statusLine.textContent='请先登录旧站并重试。Sign in to the original site and retry.'}
+ finally{btn.disabled=false}
+}
+</script></html>
